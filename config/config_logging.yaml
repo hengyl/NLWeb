@@ -91,7 +91,7 @@ logging:
     
     webserver:
       env_var: "WEBSERVER_LOG_LEVEL"
-      default_level: ERROR
+      default_level: INFO
       log_file: "webserver.log"
   
   # Global settings

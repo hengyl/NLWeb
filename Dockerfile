@@ -19,7 +19,9 @@ WORKDIR /app
 
 # Copy requirements file
 COPY code/python/requirements.txt .
+COPY code/python/wheels/ wheels/
 
+RUN pip install --no-cache-dir ./wheels/azure_ai_agentshosting-0.0.1+g7abfaa6.d250925-py3-none-any.whl[langgraph]
 # Install Python packages
 RUN pip install --no-cache-dir -r requirements.txt
 
@@ -61,13 +63,13 @@ RUN mkdir -p /app/data /app/data/json_with_embeddings /app/logs && \
 USER nlweb
 
 # Expose the port the app runs on
-EXPOSE 8000
+EXPOSE 8088
 
 # Set environment variables
 ENV NLWEB_OUTPUT_DIR=/app
 ENV PYTHONPATH=/app
-ENV PORT=8000
+ENV PORT=8088
 ENV NLWEB_CONFIG_DIR=/app/config
 
 # Command to run the application
-CMD ["python", "python/app-file.py"]
+CMD ["python", "python/app-agent.py"]

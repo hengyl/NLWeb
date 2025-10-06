@@ -190,7 +190,7 @@ class AzureOpenAIProvider(LLMProvider):
         prompt: str,
         schema: Dict[str, Any],
         model: Optional[str] = None,
-        temperature: float = 0.7,
+        temperature: float = 1,
         max_tokens: int = 2048,
         timeout: float = 8.0,
         high_tier: bool = False,
@@ -231,7 +231,7 @@ class AzureOpenAIProvider(LLMProvider):
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": prompt}
                     ],
-                    max_tokens=max_tokens,
+                    max_completion_tokens=max_tokens,
                     temperature=temperature,
                     top_p=0.1,
                     stream=False,

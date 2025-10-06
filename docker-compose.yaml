@@ -5,12 +5,12 @@ services:
       dockerfile: Dockerfile
     container_name: nlweb
     ports:
-      - "8000:8000"
+      - "8088:8088"
     env_file:
       - .env
     environment:
       - PYTHONPATH=/app
-      - PORT=8000
+      - PORT=8088
       - NLWEB_CONFIG_DIR=/app/config
     volumes:
       - ./data:/app/data

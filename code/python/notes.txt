@@ -1,0 +1,16 @@
+Copy wheels
+install wheels
+- pip install .\wheels\azure_ai_agentshosting-0.0.1+g7abfaa6.d250925-py3-none-any.whl[langgraph]
+
+
+Production checklist
+- NLWEB_LOGGING_PROFILE=development
+
+
+Docker
+PORT is 8088 because agent hosting defaults to 8088
+
+// always rebuild image in case we made change
+docker-compose up -d --build
+
+docker tag nlweb-nlweb:latest hengylacrregistry.azurecr.io/nlweb:latest

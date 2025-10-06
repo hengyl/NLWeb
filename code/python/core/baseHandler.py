@@ -401,7 +401,8 @@ class NLWebHandler:
         finally:
             self.pre_checks_done_event.set()  # Signal completion regardless of errors
             self.state.set_pre_checks_done()
-         
+
+        logger.info("*** Wait for retrieval to be done")
         # Wait for retrieval to be done
         if not self.retrieval_done_event.is_set():
             # Skip retrieval for sites without embeddings
@@ -409,6 +410,7 @@ class NLWebHandler:
                 self.final_retrieved_items = []
                 self.retrieval_done_event.set()
             else:
+                logger.info("**Start Search {self.decontextualized_query} for site {self.query_params}")
                 items = await search(
                     self.decontextualized_query, 
                     self.site,

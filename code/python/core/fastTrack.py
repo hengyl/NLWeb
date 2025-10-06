@@ -62,7 +62,7 @@ class FastTrack:
         self.handler.retrieval_done_event.set()  # Use event instead of flag
         
         try:
-           
+            logger.info(f"*** Starting fast track search for query: {self.handler.query} on params {self.handler.query_params}")
             items = await search(
                 self.handler.query, 
                 self.handler.site,
